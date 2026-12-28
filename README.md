@@ -1,35 +1,95 @@
 # Data Visualization Portfolio — Diabetes Dataset
 
-A compact visualization project that turns the built-in scikit-learn diabetes dataset into clear, labeled charts and a reusable summary table.
+A reproducible Python data-visualization project using the diabetes dataset bundled with scikit-learn. It converts numerical data into clearly labeled charts and summary tables, with interpretation notes and a reproducible workflow.
 
-## What it demonstrates
-- Distribution plots for selected clinical measurements.
-- Feature-versus-target scatter plots with trend lines.
-- Correlation heatmap.
-- Grouped target summaries and saved chart assets.
+**Author:** Mariyala Raghubhavesh  
+**Focus:** Data Visualization, descriptive analytics, and visual communication
+
+## Project objectives
+
+- Inspect dataset dimensions, feature types, missing values, and duplicates.
+- Summarize numerical features using descriptive statistics.
+- Visualize the target measure and selected feature distributions.
+- Explore selected feature-versus-target relationships with scatter plots and descriptive trend lines.
+- Examine pairwise correlations using a heatmap.
+- Compare the target measure across BMI quartiles.
+- Export charts, CSV summaries, and a compact text/JSON report.
+
+## Dataset
+
+The project uses `sklearn.datasets.load_diabetes(as_frame=True)`; no external download is required. The dataset contains 442 records, 10 baseline numerical features, and a quantitative target measure.
+
+The target is a disease-progression measure from a research dataset. It is **not an individual diagnosis**, and the charts are not a clinical prediction service. This small educational dataset should not be used to make healthcare decisions.
+
+## Tools and libraries
+
+- Python 3.10+
+- pandas and NumPy
+- Matplotlib and Seaborn
+- scikit-learn
+- Jupyter Notebook
 
 ## Run locally
+
 ```bash
+git clone https://github.com/Mariyalaraghubhavesh1/Data-Visualization-Portfolio.git
+cd Data-Visualization-Portfolio
+
 python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
+# Windows:
+.venv\Scripts\activate
+# macOS/Linux:
+source .venv/bin/activate
+
 pip install -r requirements.txt
 python src/visualize.py
 ```
 
-All outputs are written to `outputs/`. Dataset access is provided by scikit-learn; no external file is required.
+To explore the notebook, open `notebooks/01_data_visualization.ipynb` in Jupyter or upload it to Google Colab and run all cells from top to bottom.
 
-## Structure
+## Repository structure
+
+```text
+Data-Visualization-Portfolio/
+├── docs/
+│   └── INTERVIEW_QA.md
+├── notebooks/
+│   └── 01_data_visualization.ipynb
+├── src/
+│   └── visualize.py
+├── .gitignore
+├── README.md
+└── requirements.txt
 ```
-src/visualize.py
-outputs/                 # generated charts and CSV
-requirements.txt
-README.md
-```
 
-## Interpretation
-The target is a quantitative disease-progression measure from the dataset, not an individual diagnosis or a clinical prediction service. Visual associations are descriptive and do not establish causation.
+## Generated outputs
 
-## Notebook and interview preparation
-- **Jupyter notebook:** `notebooks/01_data_visualization.ipynb`
-- **Interview / viva questions:** `docs/INTERVIEW_QA.md`
+The script creates an `outputs/` directory containing:
+
+- `summary_statistics.csv` and `data_quality_report.csv`
+- `correlation_matrix.csv` and `project_summary.json`
+- Target and selected-feature distribution charts
+- Feature-versus-target scatter/regression charts
+- Correlation heatmap
+- BMI-quartile target comparison chart and CSV
+- `analysis_summary.txt`
+
+Generated outputs are reproducible and excluded from Git by `.gitignore`.
+
+## Methodology
+
+1. Load the bundled dataset and inspect its structure.
+2. Export descriptive statistics and data-quality checks.
+3. Visualize the target and selected feature distributions.
+4. Plot selected feature/target relationships.
+5. calculate and visualize pairwise correlations.
+6. Compare target summaries across BMI quartiles.
+7. Save chart assets and machine-readable summaries.
+
+## Responsible interpretation
+
+Correlation and trend lines describe patterns; they do not prove causation. The target is a research outcome measure, not a diagnosis. Do not interpret this project as medical advice or a clinical tool.
+
+## Interview preparation
+
+See [Interview / Viva Questions](docs/INTERVIEW_QA.md) for explanations of the charts, libraries, and project limitations.
