@@ -29,3 +29,7 @@ README.md
 
 ## Interpretation
 The target is a quantitative disease-progression measure from the dataset, not an individual diagnosis or a clinical prediction service. Visual associations are descriptive and do not establish causation.
+
+## Notebook and interview preparation
+- **Jupyter notebook:** `notebooks/01_data_visualization.ipynb`
+- **Interview / viva questions:** `docs/INTERVIEW_QA.md`
