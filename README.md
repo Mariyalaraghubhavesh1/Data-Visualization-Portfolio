@@ -100,3 +100,7 @@ See [Interview / Viva Questions](docs/INTERVIEW_QA.md) for explanations of the c
 ## Portfolio overview
 
 Explore the complete four-project Data Science portfolio in the [central project index](https://github.com/Mariyalaraghubhavesh1/Exploratory-Data-Analysis/blob/main/PORTFOLIO.md).
+
+## Automated reproducibility and output artifacts
+
+The GitHub Actions workflow runs the complete visualization script on every push and pull request, verifies the expected summary files and charts, and uploads the generated `outputs/` directory as an Actions artifact named `data-visualization-outputs`. Open the [Actions workflow](https://github.com/Mariyalaraghubhavesh1/Data-Visualization-Portfolio/actions/workflows/python-checks.yml), select a successful run, and download the artifact from its **Artifacts** section.
