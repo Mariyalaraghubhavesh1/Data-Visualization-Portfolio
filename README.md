@@ -1,5 +1,7 @@
 # Data Visualization Portfolio — Diabetes Dataset
 
+[![Python project checks](https://github.com/Mariyalaraghubhavesh1/Data-Visualization-Portfolio/actions/workflows/python-checks.yml/badge.svg)](https://github.com/Mariyalaraghubhavesh1/Data-Visualization-Portfolio/actions/workflows/python-checks.yml) · [Source code](src/visualize.py) · [Notebook](notebooks/01_data_visualization.ipynb) · [Interview Q&A](docs/INTERVIEW_QA.md)
+
 A reproducible Python data-visualization project using the diabetes dataset bundled with scikit-learn. It converts numerical data into clearly labeled charts and summary tables, with interpretation notes and a reproducible workflow.
 
 **Author:** Mariyala Raghubhavesh  
@@ -82,7 +84,7 @@ Generated outputs are reproducible and excluded from Git by `.gitignore`.
 2. Export descriptive statistics and data-quality checks.
 3. Visualize the target and selected feature distributions.
 4. Plot selected feature/target relationships.
-5. calculate and visualize pairwise correlations.
+5. Calculate and visualize pairwise correlations.
 6. Compare target summaries across BMI quartiles.
 7. Save chart assets and machine-readable summaries.
 
@@ -93,3 +95,8 @@ Correlation and trend lines describe patterns; they do not prove causation. The 
 ## Interview preparation
 
 See [Interview / Viva Questions](docs/INTERVIEW_QA.md) for explanations of the charts, libraries, and project limitations.
+
+
+## Portfolio overview
+
+Explore the complete four-project Data Science portfolio in the [central project index](https://github.com/Mariyalaraghubhavesh1/Exploratory-Data-Analysis/blob/main/PORTFOLIO.md).
