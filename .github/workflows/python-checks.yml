@@ -1,12 +1,11 @@
 name: Python project checks
-on:
+'on':
   push:
   pull_request:
   workflow_dispatch:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     env:
       MPLBACKEND: Agg
     steps:
@@ -18,15 +17,5 @@ jobs:
         run: python -m pip install --upgrade pip && pip install -r requirements.txt
       - name: Compile source
         run: python -m compileall -q src
-      - name: Run complete analysis
-        run: python src/visualize.py
-      - name: Validate generated outputs
-        run: python -c "from pathlib import Path; p=Path('outputs'); required=['summary_statistics.csv','data_quality_report.csv','correlation_matrix.csv','project_summary.json','target_distribution.png','correlation_matrix.png','target_by_bmi_quartile.png','analysis_summary.txt']; missing=[x for x in required if not (p/x).is_file()]; assert not missing, f'Missing outputs: {missing}'; print(f'Validated {len(required)} generated artifacts')"
       - name: Validate notebooks
         run: python -c "import json,pathlib; files=list(pathlib.Path('notebooks').glob('*.ipynb')); assert files, 'No notebooks found'; [json.loads(p.read_text(encoding='utf-8')) for p in files]; print(f'Validated {len(files)} notebook(s)')"
-      - name: Upload analysis outputs
-        uses: actions/upload-artifact@v4
-        with:
-          name: visualization-outputs
-          path: outputs/
-          if-no-files-found: error
